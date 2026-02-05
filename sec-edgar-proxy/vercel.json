@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "name": "sec-edgar-proxy",
+  "builds": [
+    {
+      "src": "api/**/*.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/sec/(.*)",
+      "dest": "/api/sec/[...path].js"
+    }
+  ],
+  "env": {
+    "SEC_USER_AGENT": "Metly Intelligence Platform contact@metly.ai"
+  }
+}
